@@ -24,6 +24,30 @@
           "value": "固定定理证明了完整笛卡尔控制集合在任意双射枚举下的角矩阵可逆性。论文的两套序列枚举该完整集合时，定理适用于论文矩阵。每个矩阵元素都是对应单坐标阈值符号的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "For k equal to zero there is one empty word and the sole entry is one. A zero dimension gives the empty matrix, which is its own identity and inverse. A singleton coordinate contributes only the factor one.",
+        "correspondence": {
+          "conclusion": "IsUnit in the real square-matrix ring expresses two-sided invertibility. The public proposition unfolds to the same universally quantified claim.",
+          "correspondence": "For physical dimensions of at least two, each parent in the full prefix tree has all digits as children. Appendix D reflects sibling order, with no single-child relabelling. Both first leaves are the all-zero word, so the normalizer leaves the sequences unchanged. This gives the two bijections required by the theorem.",
+          "definitions": "Section III A, Eq. (5), printed page 5, defines θ = Mβ and forms each entry by multiplying signs. The exponent is one precisely at the ordered threshold for one coordinate.",
+          "hypotheses": "The frozen Lean statement uses a natural coordinate count and dimension family. Two independent bijections index all control words for the rows and columns.",
+          "reviewer": "site-review-YlvZDsFV3AIM58rWBXVILRQ_KCvSh6rdyZMj3k9qkQM",
+          "scope": "The theorem covers the full Cartesian set and its arbitrary bijective enumerations. The correspondence with Appendix D is a mathematical reading of the source. General restricted sequences are a separate question in Section III C and Appendix E.",
+          "source_statement": "Section III C, Eq. (6), printed page 6, conjectures invertibility for the paper’s implementation on the full product of possibly different digit ranges."
+        },
+        "dependencies": "The correspondence uses the fixed arXiv v1 Eq. (5), Eq. (6), Fig. 11, and Appendix D. The positive solution uses the exact TrureTuring result at the pinned commit and the frozen Target alias.",
+        "domains": "The coordinate index is Fin k, the digits are zero-based natural representatives in each Fin (d l), and the finite square matrix has real entries.",
+        "evidence": {
+          "audit_sha256": "f2929f48f6e5216374e3b31307400ec7c97095f5f8e2f37e65541140774dc7f6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4fb6f1e28bee3aa88a60daf81812c4951d8a3da6b69d846c9ebdb256eeef52d4"
+        },
+        "nonvacuity": "For dimensions two and three, six distinct words admit independent row and column permutations. With row and column both (1,1), the corresponding two negative factors yield a positive entry.",
+        "preparer": "site-publication-990790014303a3f0b90605dcf8f1e441bd24d2b5",
+        "reviewer": "site-review-YlvZDsFV3AIM58rWBXVILRQ_KCvSh6rdyZMj3k9qkQM",
+        "source_sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6",
+        "target_digest": "0d71ea1db5393c57005323035666952d3680689b8a1ac0ae669a07efd288fb03"
+      },
       "source": {
         "authors": [
           "J. Jiang",
@@ -36,7 +60,7 @@
         "revision": "990790014303a3f0b90605dcf8f1e441bd24d2b5",
         "sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d71ea1db5393c57005323035666952d3680689b8a1ac0ae669a07efd288fb03"
     }
   }
