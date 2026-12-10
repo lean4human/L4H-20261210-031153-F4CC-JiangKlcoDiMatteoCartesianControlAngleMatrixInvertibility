@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $k\\in\\mathbb N$ and a dimension family $d:\\mathrm{Fin}\\,k\\to\\mathbb N$, let $C=\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$ and $N=\\prod_l d(l)$. Let $b,g:\\mathrm{Fin}\\,N\\simeq C$ be arbitrary bijections.",
+      "id": "cartesian-bijections",
+      "lean_fragment": "def claim : Prop := ∀ (k : ℕ) (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))),\n    IsUnit (angleMatrix d b g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The real matrix $M$ has entries $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$, where $f(u,v)=1$ exactly when $0<u\\le v$, and $f(u,v)=0$ otherwise.",
+      "id": "coordinate-sign-product",
+      "lean_fragment": "def angleMatrix {k : ℕ} (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))) :\n    Matrix (Fin (∏ l, d l)) (Fin (∏ l, d l)) ℝ := fun i j =>\n  ∏ l, (if 0 < (b i l : ℕ) ∧ (b i l : ℕ) ≤ (g j l : ℕ) then (-1 : ℝ) else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $k\\in\\mathbb N$, every dimension family $d:\\mathrm{Fin}\\,k\\to\\mathbb N$, and every pair of bijections $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$, the real Cartesian-control angle matrix $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ is invertible.",
+      "id": "invertibility",
+      "lean_fragment": "def claim : Prop := ∀ (k : ℕ) (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))),\n    IsUnit (angleMatrix d b g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each factor $(-1)^{f(b(i)_l,g(j)_l)}$ is $-1$ exactly when $0<b(i)_l\\le g(j)_l$ and is $1$ otherwise.",
+      "id": "english-factor-explanation",
+      "lean_fragment": "def angleMatrix {k : ℕ} (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))) :\n    Matrix (Fin (∏ l, d l)) (Fin (∏ l, d l)) ℝ := fun i j =>\n  ∏ l, (if 0 < (b i l : ℕ) ∧ (b i l : ℕ) ≤ (g j l : ℕ) then (-1 : ℝ) else 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $k\\in\\mathbb N$、每个维数族 $d:\\mathrm{Fin}\\,k\\to\\mathbb N$，以及每对双射 $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$，实数域上的笛卡尔控制角矩阵 $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ 都可逆。等价地，$\\operatorname{IsUnit}(M)$ 成立。乘积中的每个因子 $(-1)^{f(b(i)_l,g(j)_l)}$ 在 $0<b(i)_l\\le g(j)_l$ 时取 $-1$，其余情形取 $1$。",
+      "id": "chinese-statement-and-factor",
+      "lean_fragment": "def angleMatrix {k : ℕ} (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))) :\n    Matrix (Fin (∏ l, d l)) (Fin (∏ l, d l)) ℝ := fun i j =>\n  ∏ l, (if 0 < (b i l : ℕ) ∧ (b i l : ℕ) ≤ (g j l : ℕ) then (-1 : ℝ) else 1)\n\ndef claim : Prop := ∀ (k : ℕ) (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))),\n    IsUnit (angleMatrix d b g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean statement allows every natural dimension, including degenerate dimensions, exactly as in the fixed declaration.",
+      "id": "natural-dimension-boundaries",
+      "lean_fragment": "def claim : Prop := ∀ (k : ℕ) (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))),\n    IsUnit (angleMatrix d b g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $\\operatorname{IsUnit}(M)$ holds.",
+      "id": "public-target-alias",
+      "lean_fragment": "def wishpool_target_prop : Prop := claim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-990790014303a3f0b90605dcf8f1e441bd24d2b5",
+  "reading": {
+    "en": {
+      "contribution": "The fixed formal theorem proves invertibility on the full mixed-dimensional Cartesian control set for any independent bijective row and column enumerations. Each entry is a product of the one-coordinate threshold signs. It covers the authors’ sequencer orderings when these enumerate the full product.",
+      "credit": "Jacky Jiang, Natalie Klco, and Olivia Di Matteo posed the conjecture in arXiv:2506.10945v1, Section III C, Eq. (6), printed page 6. TrureTuring contributors prove the formal claim in the fixed result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The controlled-rotation decomposition obtains circuit parameters from the real system θ = Mβ. Invertibility of M makes β unique for each prescribed θ.",
+      "statement": "For every $k\\in\\mathbb N$, every dimension family $d:\\mathrm{Fin}\\,k\\to\\mathbb N$, and every pair of bijections $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$, the real Cartesian-control angle matrix $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ is invertible. Equivalently, $\\operatorname{IsUnit}(M)$ holds. Each factor $(-1)^{f(b(i)_l,g(j)_l)}$ is $-1$ exactly when $0<b(i)_l\\le g(j)_l$ and is $1$ otherwise.",
+      "title": "Invertibility of Cartesian-control angle matrices for mixed qudit dimensions"
+    },
+    "zh": {
+      "contribution": "固定定理证明完整混合维数笛卡尔控制集合在任意两组独立双射枚举下的角矩阵可逆。每个矩阵元素是单坐标阈值符号的乘积。论文的两套序列枚举完整控制集时，定理适用于论文矩阵。",
+      "credit": "Jacky Jiang、Natalie Klco 和 Olivia Di Matteo 在 arXiv:2506.10945v1 第 III C 节式 (6) 提出猜想，见印刷第 6 页。TrureTuring 贡献者在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 result 中证明该形式命题。",
+      "motivation": "控制旋转分解通过实线性系统 θ = Mβ 从给定角度 θ 求电路旋转参数 β。矩阵 M 可逆时，每个 θ 对应唯一的 β。",
+      "statement": "对每个 $k\\in\\mathbb N$、每个维数族 $d:\\mathrm{Fin}\\,k\\to\\mathbb N$，以及每对双射 $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$，实数域上的笛卡尔控制角矩阵 $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ 都可逆。等价地，$\\operatorname{IsUnit}(M)$ 成立。乘积中的每个因子 $(-1)^{f(b(i)_l,g(j)_l)}$ 在 $0<b(i)_l\\le g(j)_l$ 时取 $-1$，其余情形取 $1$。",
+      "title": "混合 qudit 维数的笛卡尔控制角矩阵可逆性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-031153-F4CC-JiangKlcoDiMatteoCartesianControlAngleMatrixInvertibility",
+  "review_scope": {
+    "boundary_cases": "For k equal to zero there is one empty word and the sole entry is one. A zero dimension gives the empty matrix, which is its own identity and inverse. A singleton coordinate contributes only the factor one.",
+    "correspondence": {
+      "conclusion": "IsUnit in the real square-matrix ring expresses two-sided invertibility. The public proposition unfolds to the same universally quantified claim.",
+      "correspondence": "For physical dimensions of at least two, each parent in the full prefix tree has all digits as children. Appendix D reflects sibling order, with no single-child relabelling. Both first leaves are the all-zero word, so the normalizer leaves the sequences unchanged. This gives the two bijections required by the theorem.",
+      "definitions": "Section III A, Eq. (5), printed page 5, defines θ = Mβ and forms each entry by multiplying signs. The exponent is one precisely at the ordered threshold for one coordinate.",
+      "hypotheses": "The frozen Lean statement uses a natural coordinate count and dimension family. Two independent bijections index all control words for the rows and columns.",
+      "reviewer": "site-review-YlvZDsFV3AIM58rWBXVILRQ_KCvSh6rdyZMj3k9qkQM",
+      "scope": "The theorem covers the full Cartesian set and its arbitrary bijective enumerations. The correspondence with Appendix D is a mathematical reading of the source. General restricted sequences are a separate question in Section III C and Appendix E.",
+      "source_statement": "Section III C, Eq. (6), printed page 6, conjectures invertibility for the paper’s implementation on the full product of possibly different digit ranges."
+    },
+    "dependencies": "The correspondence uses the fixed arXiv v1 Eq. (5), Eq. (6), Fig. 11, and Appendix D. The positive solution uses the exact TrureTuring result at the pinned commit and the frozen Target alias.",
+    "domains": "The coordinate index is Fin k, the digits are zero-based natural representatives in each Fin (d l), and the finite square matrix has real entries.",
+    "nonvacuity": "For dimensions two and three, six distinct words admit independent row and column permutations. With row and column both (1,1), the corresponding two negative factors yield a positive entry.",
+    "preparer": "site-publication-990790014303a3f0b90605dcf8f1e441bd24d2b5",
+    "reviewer": "site-review-YlvZDsFV3AIM58rWBXVILRQ_KCvSh6rdyZMj3k9qkQM",
+    "source_sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6",
+    "target_digest": "0d71ea1db5393c57005323035666952d3680689b8a1ac0ae669a07efd288fb03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. Jiang",
+      "N. Klco",
+      "O. Di Matteo"
+    ],
+    "locator": "arXiv:2506.10945v1, Section III C, Eq. (6), printed p. 6, archive paper.txt lines 393–396 and 419–420. Section III A, Eq. (5), printed p. 5, archive paper.txt lines 305–324, defines M and f.",
+    "path": "README.md",
+    "prior_credit": "The authors pose the Cartesian full-product invertibility conjecture in Eq. (6). The fixed TrureTuring declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the exact Lean claim for every natural k, every natural dimension family d, and every pair of bijective enumerations.",
+    "revision": "990790014303a3f0b90605dcf8f1e441bd24d2b5",
+    "sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6"
+  },
+  "source_digest": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6",
+  "sources": {
+    "README.md": {
+      "sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef angleMatrix {k : ℕ} (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))) :\n    Matrix (Fin (∏ l, d l)) (Fin (∏ l, d l)) ℝ := fun i j =>\n  ∏ l, (if 0 < (b i l : ℕ) ∧ (b i l : ℕ) ≤ (g j l : ℕ) then (-1 : ℝ) else 1)\n\ndef claim : Prop := ∀ (k : ℕ) (d : Fin k → ℕ)\n    (b g : Fin (∏ l, d l) ≃ ((l : Fin k) → Fin (d l))),\n    IsUnit (angleMatrix d b g)\n\ndef wishpool_target_prop : Prop := claim\n",
+    "state": "preparing",
+    "target_digest": "0d71ea1db5393c57005323035666952d3680689b8a1ac0ae669a07efd288fb03"
+  },
+  "target_id": "proposition"
+}
