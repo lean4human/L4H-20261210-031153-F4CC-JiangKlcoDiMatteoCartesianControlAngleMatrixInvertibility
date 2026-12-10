@@ -14,14 +14,14 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "For every $k\\in\\mathbb N$, every dimension family $d:\\mathrm{Fin}\\,k\\to\\mathbb N$, and every pair of bijections $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$, the real Cartesian-control angle matrix $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ is invertible. Equivalently, $\\operatorname{IsUnit}(M)$ holds for the matrix with entry $-1$ exactly when $0<b(i)_l\\le g(j)_l$ and entry $1$ otherwise.",
+          "statement": "For every $k\\in\\mathbb N$, every dimension family $d:\\mathrm{Fin}\\,k\\to\\mathbb N$, and every pair of bijections $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$, the real Cartesian-control angle matrix $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ is invertible. Equivalently, $\\operatorname{IsUnit}(M)$ holds. Each factor $(-1)^{f(b(i)_l,g(j)_l)}$ is $-1$ exactly when $0<b(i)_l\\le g(j)_l$ and is $1$ otherwise.",
           "title": "Invertibility of Cartesian-control angle matrices for mixed qudit dimensions",
-          "value": "The result settles the paper’s full Cartesian-control conjecture for mixed qudit dimensions. The proof factors the matrix into one-coordinate threshold matrices, then transfers invertibility through arbitrary bijective enumerations."
+          "value": "The fixed theorem proves invertibility for every pair of enumerations of the full Cartesian set. It applies to the paper’s matrix when its sequencers enumerate that set. Each entry is the product of the corresponding one-coordinate threshold signs."
         },
         "zh": {
-          "statement": "对每个 $k\\in\\mathbb N$、每个维数族 $d:\\mathrm{Fin}\\,k\\to\\mathbb N$，以及每对双射 $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$，实数域上的笛卡尔控制角矩阵 $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ 都可逆。等价地，对角元规则为当且仅当 $0<b(i)_l\\le g(j)_l$ 时取 $-1$、否则取 $1$ 的矩阵，有 $\\operatorname{IsUnit}(M)$。",
+          "statement": "对每个 $k\\in\\mathbb N$、每个维数族 $d:\\mathrm{Fin}\\,k\\to\\mathbb N$，以及每对双射 $b,g:\\mathrm{Fin}(\\prod_l d(l))\\simeq\\prod_{l:\\mathrm{Fin}\\,k}\\mathrm{Fin}(d(l))$，实数域上的笛卡尔控制角矩阵 $M_{ij}=\\prod_l(-1)^{f(b(i)_l,g(j)_l)}$ 都可逆。等价地，$\\operatorname{IsUnit}(M)$ 成立。乘积中的每个因子 $(-1)^{f(b(i)_l,g(j)_l)}$ 在 $0<b(i)_l\\le g(j)_l$ 时取 $-1$，其余情形取 $1$。",
           "title": "混合 qudit 维数的笛卡尔控制角矩阵可逆性",
-          "value": "该结果解决了论文关于混合 qudit 维数的完整笛卡尔控制猜想。证明把矩阵分解为单坐标阈值矩阵的乘积，再通过任意双射枚举保持可逆性。"
+          "value": "固定定理证明了完整笛卡尔控制集合在任意双射枚举下的角矩阵可逆性。论文的两套序列枚举该完整集合时，定理适用于论文矩阵。每个矩阵元素都是对应单坐标阈值符号的乘积。"
         }
       },
       "source": {
@@ -30,11 +30,11 @@
           "N. Klco",
           "O. Di Matteo"
         ],
-        "locator": "arXiv:2506.10945v1, Section III C, Eq. (6), printed p. 7, archive paper.txt lines 398–401. Definitions of M and f are in Section III A, Eq. (5), printed p. 6, archive paper.txt lines 309–328.",
+        "locator": "arXiv:2506.10945v1, Section III C, Eq. (6), printed p. 6, archive paper.txt lines 393–396 and 419–420. Section III A, Eq. (5), printed p. 5, archive paper.txt lines 305–324, defines M and f.",
         "path": "README.md",
         "prior_credit": "The authors pose the Cartesian full-product invertibility conjecture in Eq. (6). The fixed TrureTuring declaration at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves the exact Lean claim for every natural k, every natural dimension family d, and every pair of bijective enumerations.",
-        "revision": "e891d4e43127a21a3bcc609b44861da4ac773fca",
-        "sha256": "48012df258a0f85865a109da59fc28c74668dc168cf8d954b23db274d21052c6"
+        "revision": "990790014303a3f0b90605dcf8f1e441bd24d2b5",
+        "sha256": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6"
       },
       "state": "preparing",
       "target_digest": "0d71ea1db5393c57005323035666952d3680689b8a1ac0ae669a07efd288fb03"
