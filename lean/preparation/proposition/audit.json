@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty coordinate index has one word, whereas a zero-sized coordinate gives the empty set of words.",
+      "clause": "cartesian-bijections",
+      "conclusion": "The claim applies to all such choices of row and column enumeration and asserts a matrix unit for each.",
+      "definitions": "The dependent product of Fin (d l) gives all words with zero-based digits, and the product of the dimensions gives the number of words.",
+      "dependencies": "The paper gives the full set in Eq. (6). The complete-prefix-tree correspondence uses the two sequencers in Appendix D.",
+      "hypotheses": "Each row and column enumeration is a bijection onto the same full product, so no coordinate tuples are omitted.",
+      "nonvacuity": "With dimensions two and three, the full product has six words and admits distinct row and column orderings.",
+      "quantifiers": "For each natural k and dependent dimension family d, Lean binds two independent equivalences b and g.",
+      "scope_and_credit": "The paper conjectures invertibility for its particular implementation. The fixed Lean theorem quantifies over arbitrary bijections of the complete product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor is positive for row digit zero and for row digit greater than the column digit. Positive equal digits give a negative factor.",
+      "clause": "coordinate-sign-product",
+      "conclusion": "The product in the real numbers is exactly the entry formula in Eq. (5), including the order of the row and column arguments.",
+      "definitions": "The entry multiplies signs over l. The factor is negative precisely when the row digit is positive and at most the column digit.",
+      "dependencies": "Eq. (5) supplies the exponent rule, and Fig. 11 describes the resulting odd-or-even sign parity for the entry.",
+      "hypotheses": "Row and column digits are values of the corresponding Fin types, with comparisons made after coercion to natural numbers.",
+      "nonvacuity": "For digits (1,1) in both row and column of a two-coordinate example, both factors are negative and the entry is positive.",
+      "quantifiers": "The definition applies to every row i, column j, and coordinate l in the finite coordinate type.",
+      "scope_and_credit": "The authors define the matrix entry in Eq. (5). TrureTuring encodes the same product over the mixed-dimensional word type.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The theorem includes the empty square matrix and the one-by-one identity arising from no coordinates.",
+      "clause": "invertibility",
+      "conclusion": "The Lean conclusion IsUnit requires a two-sided inverse in the real square-matrix ring, giving the asserted invertibility.",
+      "definitions": "The real square angle matrix has the dimension product as both index sizes and uses angleMatrix for its entries.",
+      "dependencies": "Eq. (6) supplies the source scope and Eq. (5) supplies the entry definition. The pinned result proves the fully quantified claim.",
+      "hypotheses": "Rows and columns each enumerate the complete Cartesian word set, and their orderings may be chosen independently.",
+      "nonvacuity": "For dimensions two and three, the statement requires invertibility of a real six-by-six matrix.",
+      "quantifiers": "Lean universally quantifies the natural coordinate count, the dimension family, and both finite equivalences.",
+      "scope_and_credit": "Jiang, Klco, and Di Matteo posed the conjecture for the full set. The proof for arbitrary enumeration order is from TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict lower bound keeps any factor with row digit zero positive, including for a singleton coordinate.",
+      "clause": "english-factor-explanation",
+      "conclusion": "The displayed negative and positive alternatives give the value of the individual multiplication factor.",
+      "definitions": "The exponent is one exactly at the ordered threshold and zero in the complementary cases.",
+      "dependencies": "The condition matches the conjunction in the Lean if expression and the exponent in Eq. (5).",
+      "hypotheses": "The test concerns the coordinate values b(i)_l and g(j)_l in their stated row and column roles.",
+      "nonvacuity": "Two coordinates meeting the threshold give two negative factors and multiply to positive one.",
+      "quantifiers": "For every choice of row and column and each coordinate, a separate sign factor enters the product.",
+      "scope_and_credit": "The corrected English explanation agrees with the paper’s coordinate definition and Fig. 11 sign parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "行数字为零时因子取正，正的相等数字使因子取负，无坐标时空乘积取一。",
+      "clause": "chinese-statement-and-factor",
+      "conclusion": "可逆性与实方阵环中的 IsUnit 对应，题面明确将正负号规则用于乘积中的因子。",
+      "definitions": "矩阵元素为全坐标乘积，每个因子按对应行数字与列数字的有序阈值条件取符号。",
+      "dependencies": "论文式 (5) 给出有序阈值和乘积，图 11 说明奇偶性，式 (6) 给出完整乘积范围。",
+      "hypotheses": "两组双射覆盖同一个完整笛卡尔积，实方阵行列共用维数乘积作为指标大小。",
+      "nonvacuity": "维数二与三给出六个控制词，两个满足条件的负因子可以生成正的矩阵元素。",
+      "quantifiers": "中文题面逐一量化自然数坐标数、自然数维数族及两组独立的双射枚举。",
+      "scope_and_credit": "论文作者提出完整控制集的猜想，固定 TrureTuring 声明证明了任意双射枚举下的形式命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton digit only takes value zero and contributes one. A zero dimension gives the unique empty matrix.",
+      "clause": "natural-dimension-boundaries",
+      "conclusion": "IsUnit includes the empty identity, the scalar identity for k equal to zero, and matrices with trivial singleton factors.",
+      "definitions": "The finite product has one element when there are no coordinates, and is empty when some coordinate is empty.",
+      "dependencies": "The natural dimension scope comes directly from TrureTuring claim, whose text matches the frozen Lean declaration.",
+      "hypotheses": "The type of b and g imposes no positivity constraint on d. Degenerate dimension families have the indicated equivalences.",
+      "nonvacuity": "The same statement includes positive mixed dimensions with more than one digit per coordinate, such as two and three.",
+      "quantifiers": "The declaration binds every natural k and every function from Fin k to the natural numbers.",
+      "scope_and_credit": "The paper’s physical qudit example uses dimensions at least two. The formal theorem also covers the degenerate finite products.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The direct alias preserves the theorem on empty, singleton, and positive mixed dimension families.",
+      "clause": "public-target-alias",
+      "conclusion": "The exported proposition is definitionally the asserted invertibility of the real angle matrix.",
+      "definitions": "wishpool_target_prop is defined directly as claim, which uses the real angleMatrix and IsUnit.",
+      "dependencies": "The proof imports Target, changes the goal to claim, and uses the qualified pinned result after unfolding both definitions.",
+      "hypotheses": "Unfolding the alias retains the same pair of bijections and dimension family with their existing types.",
+      "nonvacuity": "The alias applies to the same six-by-six matrix instance for dimensions two and three.",
+      "quantifiers": "The public alias inherits all parameters and universal quantifiers through its definition as claim.",
+      "scope_and_credit": "The public alias exposes the formalization of the authors’ conjecture with the prior proof credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4fb6f1e28bee3aa88a60daf81812c4951d8a3da6b69d846c9ebdb256eeef52d4",
+  "repository": "lean4human/L4H-20261210-031153-F4CC-JiangKlcoDiMatteoCartesianControlAngleMatrixInvertibility",
+  "reviewer_operation": "site-review-YlvZDsFV3AIM58rWBXVILRQ_KCvSh6rdyZMj3k9qkQM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The revision 4 frozen English assumptions and both statements account for the dimension and enumeration quantifiers, the full product of control words, the one-coordinate threshold and product over all signs, and real matrix invertibility. Eq. (5) and Fig. 11 fix the factor rule and sign parity. Eq. (6) fixes the conjecture’s full-product scope. Appendix D gives the two enumerations of the full product at physical dimensions. The identical pinned Lean definitions give the extension to every natural dimension and any independent bijections. The direct alias exposes the entire claim. The frozen attribution and reference metadata identify the paper’s authors as proposers and TrureTuring as the source of the proof.",
+  "source_digest": "3361abd362e1e6e8f201a279164cedb1935d93f1865ce652e5e47892c8fa4ec6",
+  "target_id": "proposition"
+}
